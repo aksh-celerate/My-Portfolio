@@ -145,7 +145,11 @@
     [data-theme="light"] h1.hero-title {
       filter: drop-shadow(0 12px 26px rgba(17,20,26,0.20)) drop-shadow(0 0 28px rgba(0,115,230,0.22));
     }
-    .hero-subline { margin: 28px auto 0; max-width: 1152px; font-size: clamp(14px, 1.45vw, 19px); font-weight: 600; letter-spacing: .03em; color: var(--text-secondary); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; line-height: 1.65; }
+    .hero-subline { margin: 22px auto 0; max-width: 1152px; font-size: 14.5px; font-weight: 500; letter-spacing: .03em; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; gap: 8px; line-height: 1.6; }
+    .hero-slash { display: none; color: var(--accent); font-weight: 700; }
+    @media (min-width: 640px) { .hero-subline { margin-top: 28px; font-size: 16px; font-weight: 600; } }
+    @media (min-width: 1024px) { .hero-subline { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px 10px; font-size: 16.5px; } .hero-slash { display: inline; } }
+    @media (min-width: 1280px) { .hero-subline { font-size: 20px; } }
     .btn-primary { background: var(--accent); color: var(--accent-ink); padding: 13px 24px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; display: inline-flex; align-items: center; gap: 8px; }
     .btn-outline { border: 1px solid var(--border-strong); background: var(--bg-secondary); color: var(--text-primary); padding: 12px 22px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 
@@ -394,13 +398,13 @@
         <h1 class="hero-title">akshay</h1>
         <p class="hero-subline">
           <span style="white-space:nowrap;">Mechanical Engineer</span>
-          <span aria-hidden="true" style="color:var(--accent);font-weight:700;">/</span>
+          <span aria-hidden="true" class="hero-slash">/</span>
           <span style="white-space:nowrap;">Automotive Enthusiast</span>
-          <span aria-hidden="true" style="color:var(--accent);font-weight:700;">/</span>
+          <span aria-hidden="true" class="hero-slash">/</span>
           <span style="white-space:nowrap;">Research &amp; Development</span>
-          <span aria-hidden="true" style="color:var(--accent);font-weight:700;">/</span>
+          <span aria-hidden="true" class="hero-slash">/</span>
           <span style="white-space:nowrap;">Automotive Journalist</span>
-          <span aria-hidden="true" style="color:var(--accent);font-weight:700;">/</span>
+          <span aria-hidden="true" class="hero-slash">/</span>
           <span style="white-space:nowrap;">Inventor</span>
         </p>
       </div>

@@ -128,7 +128,7 @@ export function HeroSection() {
         >
           akshay
         </h1>
-        <p className="mt-7 mx-auto max-w-6xl font-body text-base sm:text-lg lg:text-[20px] font-semibold tracking-[0.025em] text-[var(--color-text-secondary)] m-0 leading-relaxed flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2">
+        <p className="mt-5 sm:mt-7 mx-auto max-w-6xl font-body text-[14.5px] sm:text-[16px] lg:text-[16.5px] xl:text-[20px] font-medium sm:font-semibold tracking-[0.03em] text-[var(--color-text-secondary)] m-0 leading-[1.6] flex flex-col items-center gap-y-2 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-x-2.5 lg:gap-y-2">
           {disciplines.map((item, idx) => (
             <span
               key={item}
@@ -137,7 +137,7 @@ export function HeroSection() {
               {idx > 0 && (
                 <span
                   aria-hidden="true"
-                  className="text-[var(--color-accent)] font-bold"
+                  className="hidden lg:inline text-[var(--color-accent)] font-bold"
                 >
                   /
                 </span>
