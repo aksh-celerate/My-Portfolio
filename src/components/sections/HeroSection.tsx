@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { useReducedMotionPreference } from "@/hooks/useReducedMotion";
 
@@ -19,6 +19,16 @@ export function HeroSection() {
 
   const sectionRef = useRef<HTMLElement>(null);
   const wordmarkRef = useRef<HTMLHeadingElement>(null);
+  const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setHasScrolledPastHero(window.scrollY > 90);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -103,12 +113,21 @@ export function HeroSection() {
     };
   }, [isLight, reducedMotion]);
 
+  const jumpToStageOne = () => {
+    const target = document.getElementById("who-am-i");
+    if (!target) return;
+    target.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <section
       ref={sectionRef}
       id="hero"
       aria-label="Opening Screen"
-      className="relative flex min-h-screen items-center justify-center px-4 sm:px-8"
+      className="relative flex min-h-[100svh] items-center justify-center px-4 sm:px-8 pb-20 sm:pb-14"
     >
       {/* Immersive Contrast Vignette Layer */}
       <div
@@ -146,6 +165,47 @@ export function HeroSection() {
             </span>
           ))}
         </p>
+      </div>
+
+      {/* Minimal Centered Cascading Scroll Arrows */}
+      <div
+        className={`absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 transition-all duration-500 ${
+          hasScrolledPastHero
+            ? "opacity-0 translate-y-3 pointer-events-none"
+            : "opacity-100 translate-y-0"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={jumpToStageOne}
+          aria-label="Scroll to next section"
+          className="flex flex-col items-center justify-center p-2 cursor-pointer bg-transparent border-0 text-[var(--color-accent)] transition-transform duration-300 hover:translate-y-1"
+        >
+          <svg
+            viewBox="0 0 18 10"
+            className="hero-chevron-1 h-3 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 2L9 8L16 2" />
+          </svg>
+          <svg
+            viewBox="0 0 18 10"
+            className="hero-chevron-2 -mt-1 h-3 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 2L9 8L16 2" />
+          </svg>
+        </button>
       </div>
     </section>
   );

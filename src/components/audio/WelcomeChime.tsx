@@ -7,8 +7,9 @@ const CHIME_SRC = "/bmw-welcome-chime.mp3";
 let chimeBootedInRuntime = false;
 
 /**
- * Plays the BMW startup chime strictly on initial website open only (no UI controls).
- * If the browser blocks unmuted autoplay on open, leaves it muted cleanly — never plays on a later click.
+ * Plays the BMW startup chime silently (no UI controls) once when opening the site.
+ * Tries immediate playback on open; if blocked by browser autoplay policy, listens
+ * briefly while in Hero and permanently disarms once scrolled past Hero (scrollY >= 320).
  */
 export function WelcomeChime() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -38,13 +39,95 @@ export function WelcomeChime() {
     audio.volume = 0.9;
     audio.muted = false;
 
-    const attempt = audio.play();
-    if (attempt && typeof attempt.catch === "function") {
-      attempt.catch(() => {
-        // Autoplay blocked by browser policy on open: stay silently muted, do not trigger on clicks
-        audio.muted = true;
-        audio.pause();
+    let done = false;
+    let trying = false;
+
+    const gestures: Array<keyof WindowEventMap> = [
+      "wheel",
+      "scroll",
+      "touchstart",
+      "touchend",
+      "pointerdown",
+      "mousedown",
+      "click",
+      "keydown",
+    ];
+
+    const cleanup = () => {
+      gestures.forEach((evt) => {
+        window.removeEventListener(evt, tryPlayOnInteraction, true);
       });
+      window.removeEventListener("scroll", disarmPastHero);
+    };
+
+    const disarm = () => {
+      if (done) return;
+      done = true;
+      cleanup();
+    };
+
+    function disarmPastHero() {
+      if (window.scrollY >= 320) {
+        disarm();
+      }
+    }
+
+    function tryPlayOnInteraction(ev: Event) {
+      if (done || trying) return;
+      if (window.scrollY >= 320) {
+        disarm();
+        return;
+      }
+
+      const target = ev.target as HTMLElement | null;
+      if (target?.closest?.('[role="switch"][aria-label*="video audio" i]')) {
+        disarm();
+        return;
+      }
+
+      trying = true;
+      audio!.muted = false;
+      audio!.volume = 0.9;
+      audio!.currentTime = 0;
+
+      const p = audio!.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          trying = false;
+          disarm();
+        }).catch(() => {
+          trying = false;
+          if (ev.type === "wheel" || ev.type === "scroll") {
+            window.removeEventListener(ev.type, tryPlayOnInteraction, true);
+          }
+        });
+      } else {
+        trying = false;
+        disarm();
+      }
+    }
+
+    const initial = audio.play();
+    if (initial && typeof initial.then === "function") {
+      initial
+        .then(() => {
+          disarm();
+        })
+        .catch(() => {
+          if (window.scrollY >= 320) {
+            disarm();
+            return;
+          }
+          gestures.forEach((evt) => {
+            window.addEventListener(evt, tryPlayOnInteraction, {
+              capture: true,
+              passive: true,
+            });
+          });
+          window.addEventListener("scroll", disarmPastHero, { passive: true });
+        });
+    } else {
+      disarm();
     }
   }, []);
 

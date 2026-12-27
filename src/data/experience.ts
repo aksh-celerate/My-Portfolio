@@ -17,8 +17,27 @@ export interface TimelineExperienceEntry {
 
 export const timelineExperiences: TimelineExperienceEntry[] = [
   {
-    id: "ford",
+    id: "isro",
     index: "01",
+    year: "2026",
+    dateRange: "DEC 2026",
+    shortLabel: "ISRO",
+    organisation: "Indian Space Research Organisation (ISRO)",
+    role: "Technical Intern — Propulsion Systems & Test Facilities",
+    division: "ISRO Propulsion Complex (IPRC) / Mahendragiri, Tamil Nadu",
+    category: "ISRO Internship Programme",
+    highlights: [
+      "Explored propulsion systems powering India's PSLV and GSLV launch vehicles, covering earth-storable liquid propulsion, Vikas engines, cryogenic upper stages and emerging semi-cryogenic technologies.",
+      "Studied engine assembly, rocket stages integration and qualification processes, including turbopump subassemblies, specialised materials, insulation systems and non-destructive testing.",
+      "Examined major propulsion test facilities, including the Propulsion Test Stand (PTS), Assembly and Test Stand (ATS), High Altitude Test Facility (HAT), Thrust Chamber Test Facility (TCT) and Semi-Cryogenic Integrated Engine Test Facility (SIET), understanding their roles in cold-flow trials, hot testing, high altitude testing and integrated propulsion evaluation.",
+    ],
+    accentDark: "#ff7a2f",
+    accentLight: "#c2410c",
+    glowRgba: "255, 122, 47",
+  },
+  {
+    id: "ford",
+    index: "02",
     year: "2026",
     dateRange: "JUN 2026 — AUG 2026",
     shortLabel: "Ford",
@@ -37,7 +56,7 @@ export const timelineExperiences: TimelineExperienceEntry[] = [
   },
   {
     id: "ecokadai",
-    index: "02",
+    index: "03",
     year: "2026",
     dateRange: "JUN 2026 — AUG 2026",
     shortLabel: "EcoKadai",
@@ -55,7 +74,7 @@ export const timelineExperiences: TimelineExperienceEntry[] = [
   },
   {
     id: "ashok-leyland",
-    index: "03",
+    index: "04",
     year: "2025",
     dateRange: "SEPT 2025",
     shortLabel: "Ashok Leyland",
@@ -74,7 +93,7 @@ export const timelineExperiences: TimelineExperienceEntry[] = [
   },
   {
     id: "gsantck",
-    index: "04",
+    index: "05",
     year: "2025",
     dateRange: "JUN 2025",
     shortLabel: "GSANTCK",
@@ -91,7 +110,7 @@ export const timelineExperiences: TimelineExperienceEntry[] = [
   },
   {
     id: "cem",
-    index: "05",
+    index: "06",
     year: "2025",
     dateRange: "MAY 2025 — JUN 2025",
     shortLabel: "CEM",
@@ -107,7 +126,7 @@ export const timelineExperiences: TimelineExperienceEntry[] = [
   },
   {
     id: "green-enviro",
-    index: "06",
+    index: "07",
     year: "2024",
     dateRange: "JULY 2024",
     shortLabel: "Green Enviro",
@@ -124,7 +143,7 @@ export const timelineExperiences: TimelineExperienceEntry[] = [
   },
   {
     id: "turyaa",
-    index: "07",
+    index: "08",
     year: "2023",
     dateRange: "JAN 2023",
     shortLabel: "Turyaa",

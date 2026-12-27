@@ -7,28 +7,39 @@ import { useReducedMotionPreference } from "@/hooks/useReducedMotion";
 export interface GlassSlide {
   src: string;
   alt: string;
+  objectPosition?: string;
 }
 
 const SLIDES: GlassSlide[] = [
   {
     src: "/who/01-ford.jpg",
     alt: "Akshay P. Raj at Ford Motor Company beside painted EcoSport display vehicle",
+    objectPosition: "50% 24%",
   },
   {
     src: "/who/02-kart.jpg",
     alt: "Akshay P. Raj driving Team Falcon Racing Formula Kart FR 2.0 #42",
+    objectPosition: "50% 24%",
   },
   {
     src: "/who/03-present.jpg",
     alt: "Akshay P. Raj presenting engineering concepts during industry internship",
+    objectPosition: "50% 24%",
   },
   {
     src: "/who/04-track.jpg",
     alt: "Akshay P. Raj riding a KTM Duke on circuit during track session",
+    objectPosition: "50% 24%",
   },
   {
     src: "/who/05-portrait.jpg",
     alt: "Akshay P. Raj portrait at automotive engineering centre",
+    objectPosition: "50% 24%",
+  },
+  {
+    src: "/who/06-isro.jpg",
+    alt: "Akshay P. Raj at ISRO Propulsion Complex (IPRC) Mahendragiri",
+    objectPosition: "50% 50%",
   },
 ];
 
@@ -215,7 +226,8 @@ export function LiquidGlassCarousel() {
                 src={slide.src}
                 alt={slide.alt}
                 draggable={false}
-                className="block h-full w-full object-cover object-[50%_24%] pointer-events-none"
+                className="block h-full w-full object-cover pointer-events-none"
+                style={{ objectPosition: slide.objectPosition ?? "50% 24%" }}
               />
               {/* Delicate Glass Rim Reflection (zero fake light ray or heavy haze) */}
               <div

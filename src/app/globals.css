@@ -254,6 +254,26 @@ body {
   top: 16px;
 }
 
+@keyframes chevron-cascade {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(-1.5px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+}
+
+.hero-chevron-1 {
+  animation: chevron-cascade 1.5s ease-in-out infinite;
+}
+
+.hero-chevron-2 {
+  animation: chevron-cascade 1.5s ease-in-out 0.24s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
